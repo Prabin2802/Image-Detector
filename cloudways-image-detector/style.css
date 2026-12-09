@@ -1,0 +1,279 @@
+/* ---------- Theme tokens ---------- */
+:root {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --text: #16181d;
+  --muted: #6a7080;
+  --line: #e2e4ea;
+  --accent: #3b44c8;
+  --accent-hover: #2c34a6;
+  --on-accent: #ffffff;
+  --track: #dfe2ea;
+  --knob: #ffffff;
+  --icon: #7a8092;
+  --error: #b3261e;
+  --ok: #1b7f4b;
+  --shadow: 0 1px 2px rgba(20, 24, 40, 0.06), 0 6px 20px rgba(20, 24, 40, 0.06);
+  color-scheme: light;
+}
+
+/* Follow the system theme until the user picks one */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1014;
+    --surface: #161920;
+    --text: #eceef3;
+    --muted: #8f96a8;
+    --line: #262a35;
+    --accent: #8d96ff;
+    --accent-hover: #aab1ff;
+    --on-accent: #0e1014;
+    --track: #2a2f3d;
+    --knob: #eceef3;
+    --icon: #8f96a8;
+    --error: #ff8f86;
+    --ok: #6fdc9f;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0e1014;
+  --surface: #161920;
+  --text: #eceef3;
+  --muted: #8f96a8;
+  --line: #262a35;
+  --accent: #8d96ff;
+  --accent-hover: #aab1ff;
+  --on-accent: #0e1014;
+  --track: #2a2f3d;
+  --knob: #eceef3;
+  --icon: #8f96a8;
+  --error: #ff8f86;
+  --ok: #6fdc9f;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  width: 380px;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+
+.app { padding: 20px; }
+
+/* ---------- Header ---------- */
+.app-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.app-title { min-width: 0; }
+
+.app-header h1 {
+  margin: 0;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.app-sub {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+/* ---------- Theme switch ---------- */
+.theme-switch {
+  position: relative;
+  flex: none;
+  width: 56px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--track);
+  cursor: pointer;
+}
+
+.theme-switch .icon {
+  position: absolute;
+  top: 6px;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--icon);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.theme-switch .icon-sun { left: 7px; }
+.theme-switch .icon-moon { right: 7px; }
+
+.theme-switch .knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--knob);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.theme-switch[aria-checked="true"] .knob { transform: translateX(26px); }
+
+/* ---------- Controls ---------- */
+.controls label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.controls-row { display: flex; gap: 8px; }
+
+input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+input[type="text"]:hover { border-color: var(--muted); }
+
+button { font: inherit; cursor: pointer; }
+
+.btn-primary {
+  padding: 9px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+.btn-primary:disabled { opacity: 0.55; cursor: progress; }
+
+.btn-secondary {
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Status ---------- */
+.status {
+  margin: 14px 0 0;
+  min-height: 21px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.status.error { color: var(--error); }
+.status.ok { color: var(--ok); }
+
+/* ---------- Results ---------- */
+.results-wrap { margin-top: 14px; }
+
+.results-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.results-head h2 {
+  margin: 0;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 260px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.results li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+}
+.results li + li { border-top: 1px solid var(--line); }
+
+.thumb {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.item-body { min-width: 0; flex: 1; }
+
+.item-link {
+  display: block;
+  color: var(--accent);
+  font-size: 12.5px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.item-link:hover { text-decoration: underline; }
+
+.item-source { font-size: 11.5px; color: var(--muted); }
+
+.app-foot {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* ---------- Motion (only in response to user actions) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  body, input[type="text"], .results, .theme-switch, .btn-primary, .btn-secondary {
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .theme-switch .knob { transition: transform 0.2s ease; }
+}

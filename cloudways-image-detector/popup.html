@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloudways Image Detector</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div class="app-title">
+        <h1>Image Detector</h1>
+        <p class="app-sub">Find images served from Cloudways hosts on this page.</p>
+      </div>
+
+      <button id="theme-toggle" class="theme-switch" type="button" role="switch"
+              aria-checked="false" aria-label="Dark theme" title="Switch theme">
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+        </svg>
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+        </svg>
+        <span class="knob" aria-hidden="true"></span>
+      </button>
+    </header>
+
+    <div class="controls">
+      <label for="keyword">Host contains</label>
+      <div class="controls-row">
+        <input id="keyword" type="text" value="cloudways" spellcheck="false" autocomplete="off">
+        <button id="scan" type="button" class="btn-primary">Scan page</button>
+      </div>
+    </div>
+
+    <p id="status" class="status" role="status" aria-live="polite">Ready to scan the current tab.</p>
+
+    <section id="results-wrap" class="results-wrap" hidden>
+      <div class="results-head">
+        <h2 id="summary"></h2>
+        <button id="copy-all" type="button" class="btn-secondary">Copy all</button>
+      </div>
+      <ul id="results" class="results"></ul>
+    </section>
+
+    <footer class="app-foot">Unofficial tool. Not affiliated with Cloudways.</footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
